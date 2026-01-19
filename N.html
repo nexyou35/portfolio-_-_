@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Youssef ktami - Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0a0a0a;
+            --text: #e8e8e8;
+            --accent: #c9a962;
+            --muted: #6a6a6a;
+            --highlight: #1a1a1a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'DM Mono', monospace;
+            font-size: 14px;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Animated grain texture */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.03;
+            z-index: 100;
+            pointer-events: none;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='3.5' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            animation: grain 8s steps(10) infinite;
+        }
+
+        @keyframes grain {
+            0%, 100% { transform: translate(0, 0); }
+            10% { transform: translate(-5%, -10%); }
+            20% { transform: translate(-15%, 5%); }
+            30% { transform: translate(7%, -25%); }
+            40% { transform: translate(-5%, 25%); }
+            50% { transform: translate(-15%, 10%); }
+            60% { transform: translate(15%, 0%); }
+            70% { transform: translate(0%, 15%); }
+            80% { transform: translate(3%, 35%); }
+            90% { transform: translate(-10%, 10%); }
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        
+        header {
+            padding: 80px 0 40px;
+            border-bottom: 1px solid rgba(201, 169, 98, 0.2);
+            position: relative;
+            animation: fadeInDown 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 60px;
+        }
+
+        .name-title {
+            flex: 1;
+        }
+
+        h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(48px, 8vw, 120px);
+            font-weight: 300;
+            letter-spacing: -0.02em;
+            line-height: 0.9;
+            margin-bottom: 20px;
+            color: var(--accent);
+        }
+
+        .tagline {
+            font-size: 16px;
+            color: var(--muted);
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        .contact-info {
+            text-align: right;
+            padding-top: 20px;
+        }
+
+        .contact-info a {
+            display: block;
+            color: var(--text);
+            text-decoration: none;
+            margin-bottom: 8px;
+            transition: color 0.3s ease;
+            font-size: 13px;
+        }
+
+        .contact-info a:hover {
+            color: var(--accent);
+        }
+
+        /* Photo Section */
+        .photo-section {
+            padding: 80px 0;
+            border-bottom: 1px solid rgba(201, 169, 98, 0.2);
+        }
+
+        .photo-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .photo-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            aspect-ratio: 4/5;
+            overflow: hidden;
+            border: 2px solid var(--accent);
+            box-shadow: 20px 20px 0 rgba(201, 169, 98, 0.2);
+        }
+
+        .profile-photo {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            filter: grayscale(20%) contrast(1.1);
+            transition: all 0.6s ease;
+        }
+
+        .profile-photo:hover {
+            filter: grayscale(0%) contrast(1);
+            transform: scale(1.05);
+        }
+
+        .photo-badge {
+            position: absolute;
+            bottom: 30px;
+            right: 30px;
+            width: 80px;
+            height: 80px;
+            background: var(--accent);
+            border: 3px solid var(--bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 36px;
+            font-weight: 600;
+            color: var(--bg);
+            box-shadow: 0 8px 24px rgba(201, 169, 98, 0.4);
+        }
+
+        .photo-info {
+            animation: fadeIn 1.5s cubic-bezier(0.16, 1, 0.3, 1) 0.3s backwards;
+        }
+
+        .info-label {
+            font-size: 11px;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 12px;
+            font-weight: 400;
+        }
+
+        .info-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(18px, 2vw, 24px);
+            line-height: 1.6;
+            color: var(--text);
+            margin-bottom: 32px;
+        }
+
+        .info-grid {
+            display: grid;
+            gap: 24px;
+        }
+
+        .info-item {
+            border-top: 1px solid rgba(201, 169, 98, 0.2);
+            padding-top: 12px;
+        }
+
+        .info-item-label {
+            font-size: 10px;
+            color: var(--muted);
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            margin-bottom: 6px;
+        }
+
+        .info-item-value {
+            font-size: 14px;
+            color: var(--text);
+            line-height: 1.5;
+        }
+
+        
+        .about {
+            padding: 100px 0;
+            animation: fadeIn 1.5s cubic-bezier(0.16, 1, 0.3, 1) 0.3s backwards;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section-label {
+            font-size: 11px;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 40px;
+            font-weight: 400;
+        }
+
+        .about-text {
+            max-width: 800px;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(24px, 3vw, 36px);
+            line-height: 1.5;
+            font-weight: 300;
+            color: var(--text);
+        }
+
+        
+        .projects {
+            padding: 60px 0 120px;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 2px;
+            background: var(--accent);
+            border: 1px solid var(--accent);
+            margin-top: 60px;
+        }
+
+        .project-card {
+            background: var(--bg);
+            padding: 60px 40px;
+            position: relative;
+            transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            cursor: pointer;
+            overflow: hidden;
+            animation: fadeIn 1.5s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+        }
+
+        .project-card:nth-child(1) { animation-delay: 0.4s; }
+        .project-card:nth-child(2) { animation-delay: 0.5s; }
+        .project-card:nth-child(3) { animation-delay: 0.6s; }
+        .project-card:nth-child(4) { animation-delay: 0.7s; }
+
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(201, 169, 98, 0.1) 0%, transparent 100%);
+            opacity: 0;
+            transition: opacity 0.6s ease;
+        }
+
+        .project-card:hover::before {
+            opacity: 1;
+        }
+
+        .project-card:hover {
+            transform: scale(1.02);
+            z-index: 10;
+        }
+
+        .project-number {
+            font-size: 11px;
+            color: var(--accent);
+            letter-spacing: 0.2em;
+            margin-bottom: 20px;
+        }
+
+        .project-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(28px, 4vw, 42px);
+            font-weight: 400;
+            margin-bottom: 16px;
+            line-height: 1.2;
+        }
+
+        .project-description {
+            font-size: 13px;
+            line-height: 1.8;
+            color: var(--muted);
+            margin-bottom: 24px;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .tag {
+            padding: 6px 12px;
+            background: var(--highlight);
+            border: 1px solid rgba(201, 169, 98, 0.2);
+            font-size: 10px;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--accent);
+        }
+
+        .skills {
+            padding: 100px 0;
+            border-top: 1px solid rgba(201, 169, 98, 0.2);
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 60px;
+            margin-top: 60px;
+        }
+
+        .skill-category h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 24px;
+            font-weight: 400;
+            margin-bottom: 20px;
+            color: var(--accent);
+        }
+
+        .skill-category ul {
+            list-style: none;
+        }
+
+        .skill-category li {
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(106, 106, 106, 0.2);
+            font-size: 13px;
+            transition: color 0.3s ease;
+        }
+
+        .skill-category li:hover {
+            color: var(--accent);
+        }
+
+        
+        footer {
+            padding: 80px 0 40px;
+            border-top: 1px solid rgba(201, 169, 98, 0.2);
+            text-align: center;
+        }
+
+        .footer-cta {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(32px, 5vw, 64px);
+            font-weight: 300;
+            margin-bottom: 40px;
+            line-height: 1.2;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: var(--text);
+            text-decoration: none;
+            font-size: 13px;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+
+        .copyright {
+            font-size: 11px;
+            color: var(--muted);
+            letter-spacing: 0.1em;
+        }
+
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 24px;
+            }
+
+            .header-content {
+                flex-direction: column;
+                gap: 40px;
+            }
+
+            .contact-info {
+                text-align: left;
+                padding-top: 0;
+            }
+
+            .photo-container {
+                grid-template-columns: 1fr;
+                gap: 48px;
+            }
+
+            .photo-wrapper {
+                max-width: 100%;
+                margin: 0 auto;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .skills-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .footer-links {
+                flex-direction: column;
+                gap: 20px;
+            }
+        }
+
+        
+        @media (hover: hover) {
+            body {
+                cursor: crosshair;
+            }
+
+            a, .project-card {
+                cursor: pointer;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <div class="name-title">
+                    <h1>Youssef ktami</h1>
+                    <p class="tagline">Computer Science Student</p>
+                </div>
+                <div class="contact-info">
+                    <a href="#">maitreyoussef12@gmail.com</a>
+                    <a href="tel:+212777752540">+212 777 752 540</a>
+                    <a href="#">Meknes, Morocco</a>
+                </div>
+            </div>
+        </header>
+
+        <section class="photo-section">
+            <div class="photo-container">
+                <div class="photo-wrapper">
+                    <img src="IMG-20260105-WA0002.jpg" alt="Youssef ktami" class="profile-photo">
+                    <div class="photo-badge">Y</div>
+                </div>
+                <div class="photo-info">
+                    <div class="info-label">Introduction</div>
+                    <p class="info-text">
+                        I'm a computer science student with a strong interest in web development 
+                        and modern digital design. I create clean, responsive, and user-friendly 
+                        websites while continuously learning new technologies.
+                    </p>
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <div class="info-item-label">Field</div>
+                            <div class="info-item-value">Computer Science & Programming</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-item-label">Location</div>
+                            <div class="info-item-value">Meknes, Morocco</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-item-label">Languages</div>
+                            <div class="info-item-value">Arabic (Native) · French (B1) · English (C1)</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-item-label">Status</div>
+                            <div class="info-item-value">Available for Projects & Collaborations</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="about">
+            <div class="section-label">About</div>
+            <p class="about-text">
+                A computer science student with a strong interest in web development and modern digital design. 
+                I create clean, responsive, and user-friendly websites while continuously learning new technologies 
+                to improve my skills and creativity.
+            </p>
+        </section>
+
+        <section class="projects">
+            <div class="section-label">Selected Work</div>
+            
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-number">01</div>
+                    <h2 class="project-title">E-Learning Platform</h2>
+                    <p class="project-description">
+                        Interactive educational platform designed to facilitate online learning 
+                        with course management, student progress tracking, and multimedia integration.
+                    </p>
+                    <div class="project-tags">
+                        <span class="tag">React</span>
+                        <span class="tag">Node.js</span>
+                        <span class="tag">MongoDB</span>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-number">02</div>
+                    <h2 class="project-title">Portfolio Website</h2>
+                    <p class="project-description">
+                        Personal portfolio showcasing web development projects with elegant design, 
+                        smooth animations, and responsive layout for optimal viewing experience.
+                    </p>
+                    <div class="project-tags">
+                        <span class="tag">HTML/CSS</span>
+                        <span class="tag">JavaScript</span>
+                        <span class="tag">Responsive</span>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-number">03</div>
+                    <h2 class="project-title">Task Manager App</h2>
+                    <p class="project-description">
+                        Productivity application with task organization, deadline tracking, 
+                        and collaborative features for efficient project management.
+                    </p>
+                    <div class="project-tags">
+                        <span class="tag">Vue.js</span>
+                        <span class="tag">Firebase</span>
+                        <span class="tag">Real-time</span>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-number">04</div>
+                    <h2 class="project-title">Weather Dashboard</h2>
+                    <p class="project-description">
+                        Real-time weather application with location-based forecasts, 
+                        interactive maps, and detailed meteorological data visualization.
+                    </p>
+                    <div class="project-tags">
+                        <span class="tag">API Integration</span>
+                        <span class="tag">Charts.js</span>
+                        <span class="tag">UI/UX</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="skills">
+            <div class="section-label">Technical Skills</div>
+            
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <h3>Programming</h3>
+                    <ul>
+                        <li>Python</li>
+                        <li>JavaScript (ES6+)</li>
+                        <li>Java</li>
+                        <li>C/C++</li>
+                        <li>SQL</li>
+                    </ul>
+                </div>
+
+                <div class="skill-category">
+                    <h3>Web Development</h3>
+                    <ul>
+                        <li>HTML/CSS/JavaScript</li>
+                        <li>React & Vue.js</li>
+                        <li>Node.js & Express</li>
+                        <li>REST APIs</li>
+                        <li>Responsive Design</li>
+                    </ul>
+                </div>
+
+                <div class="skill-category">
+                    <h3>Tools & Technologies</h3>
+                    <ul>
+                        <li>Git & GitHub</li>
+                        <li>VS Code</li>
+                        <li>MongoDB & MySQL</li>
+                        <li>Firebase</li>
+                        <li>Figma</li>
+                    </ul>
+                </div>
+
+                <div class="skill-category">
+                    <h3>Languages</h3>
+                    <ul>
+                        <li>Arabic (Native)</li>
+                        <li>French (B1)</li>
+                        <li>English (C1)</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <h2 class="footer-cta">Let's collaborate on something amazing</h2>
+            <div class="footer-links">
+                <a href="mailto:maitreyoussef12@gmail.com">Email</a>
+                <a href="https://www.linkedin.com/in/nex-you-787a85346/">LinkedIn</a>
+                <a href="https://github.com/nexyou35">Github</a>
+                <a href="#">Twitter</a>
+            </div>
